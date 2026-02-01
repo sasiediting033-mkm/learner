@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+
+<link rel="icon" type="image/png" href="logo.png">
+
+  <title>Course Content</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@300;400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.cdnfonts.com/css/mistrully');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #2d2d2d;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animation Container - Behind text */
+    .animation-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Navigation Buttons */
+    .nav-buttons {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-top: 60px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .nav-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.4s ease;
+      z-index: 0;
+    }
+
+    .nav-btn:hover::before {
+      left: 0;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .nav-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-btn:active {
+      transform: translateY(-1px) scale(0.98);
+    }
+
+    .reset-btn {
+      background: rgba(249, 202, 36, 0.15);
+      border-color: rgba(249, 202, 36, 0.3);
+    }
+
+    .reset-btn::before {
+      background: rgba(249, 202, 36, 0.25);
+    }
+
+    .reset-btn:hover {
+      border-color: rgba(249, 202, 36, 0.5);
+    }
+
+    /* Birthday Container - In front */
+    .birthday-container {
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Confetti/Paper Animation */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #f0f;
+      animation: confetti-fall linear infinite;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Balloon Animation */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 80px;
+      height: 100px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: balloon-float linear infinite;
+    }
+
+    .balloon::before {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    @keyframes balloon-float {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(30px) rotate(5deg);
+      }
+      100% {
+        transform: translateY(-120vh) translateX(-20px) rotate(-5deg);
+        opacity: 0;
+      }
+    }
+
+    .happy-birthday {
+      font-size: 90px;
+      font-weight: 700;
+      font-family: 'Rowdies', cursive;
+      color: #ffffff;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .name {
+      font-size: 80px;
+      font-family: 'Mistrully', cursive, 'Dancing Script', 'Pacifico', script;
+      color: #ffffff;
+      font-weight: 400;
+      letter-spacing: 1px;
+      font-style: normal;
+      display: inline-block;
+      overflow: hidden;
+      border-right: 3px solid #ffffff;
+      white-space: nowrap;
+      width: 0;
+      animation: typing 3s steps(40, end) forwards, 
+                 blink 0.75s step-end 5;
+      animation-fill-mode: forwards;
+    }
+
+    /* Typewriter animation for name */
+    @keyframes typing {
+      from {
+        width: 0;
+      }
+      to {
+        width: 100%;
+      }
+    }
+
+    /* Blinking cursor */
+    @keyframes blink {
+      0%, 100% {
+        border-color: #ffffff;
+      }
+      50% {
+        border-color: transparent;
+      }
+    }
+
+    /* Remove cursor after typing completes */
+    .name.typed {
+      border-right: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .happy-birthday {
+        font-size: 60px;
+      }
+      
+      .name {
+        font-size: 50px;
+      }
+
+      .nav-buttons {
+        margin-top: 50px;
+        gap: 15px;
+      }
+
+      .nav-btn {
+        padding: 12px 24px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .happy-birthday {
+        font-size: 40px;
+      }
+      
+      .name {
+        font-size: 36px;
+      }
+
+      .nav-buttons {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 40px;
+      }
+
+      .nav-btn {
+        width: 100%;
+        max-width: 200px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animation Container (Background) -->
+  <div class="animation-container" id="animationContainer"></div>
+
+  <!-- Birthday Message (Foreground) -->
+  <div class="birthday-container">
+    <h1 class="happy-birthday">Happy Birthday</h1>
+    <h2 class="name">Ashwini Vengatesan</h2>
+    
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+      <button onclick="window.location.href='excel-overview.html'" class="nav-btn">
+        <span>Back</span>
+      </button>
+      <button onclick="window.location.href='loading.html'" class="nav-btn reset-btn">
+        <span>Reset</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Get animation container
+    const animationContainer = document.getElementById('animationContainer');
+
+    // Remove blinking cursor after typing animation completes
+    setTimeout(() => {
+      document.querySelector('.name').style.borderRight = 'none';
+    }, 3500); // 3s typing + 0.5s buffer
+
+    // Generate Confetti
+    function createConfetti() {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      
+      // Random colors
+      const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7', '#fd79a8', '#fdcb6e', '#00b894'];
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+      
+      // Random starting position
+      confetti.style.left = Math.random() * 100 + 'vw';
+      
+      // Random size
+      const size = Math.random() * 10 + 5;
+      confetti.style.width = size + 'px';
+      confetti.style.height = size + 'px';
+      
+      // Random animation duration
+      confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      
+      // Random delay
+      confetti.style.animationDelay = Math.random() * 2 + 's';
+      
+      animationContainer.appendChild(confetti);
+      
+      // Remove after animation
+      setTimeout(() => {
+        confetti.remove();
+      }, 5000);
+    }
+
+    // Generate Balloons
+    function createBalloon() {
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      
+      // Random colors
+      const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7', '#fd79a8', '#e74c3c', '#3498db'];
+      balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+      
+      // Random starting position
+      balloon.style.left = Math.random() * 90 + 'vw';
+      
+      // Random size
+      const scale = Math.random() * 0.5 + 0.7;
+      balloon.style.transform = `scale(${scale})`;
+      
+      // Random animation duration
+      balloon.style.animationDuration = (Math.random() * 4 + 6) + 's';
+      
+      // Random delay
+      balloon.style.animationDelay = Math.random() * 3 + 's';
+      
+      animationContainer.appendChild(balloon);
+      
+      // Remove after animation
+      setTimeout(() => {
+        balloon.remove();
+      }, 12000);
+    }
+
+    // Create confetti continuously
+    setInterval(createConfetti, 200);
+
+    // Create balloons continuously
+    setInterval(createBalloon, 2000);
+
+    // Initial burst of confetti
+    for (let i = 0; i < 30; i++) {
+      setTimeout(createConfetti, i * 50);
+    }
+
+    // Initial balloons
+    for (let i = 0; i < 5; i++) {
+      setTimeout(createBalloon, i * 400);
+    }
+  </script>
+
+</body>
+</html>

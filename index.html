@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SA Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/png" href="logo.png">
+
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    background:#ffffff;
+}
+
+.container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:100vh;
+    padding:60px;
+}
+
+/* LEFT */
+.left{
+    width:50%;
+    display:flex;
+    justify-content:center;
+}
+
+/* RIGHT */
+.right{
+    width:45%;
+}
+
+.right h1{
+    font-size:36px;
+    color:#1f2937;
+    margin-bottom:16px;
+}
+
+.right p{
+    font-size:16px;
+    color:#6b7280;
+    margin-bottom:35px;
+    line-height:1.6;
+}
+
+/* BUTTON */
+.animated-btn{
+    padding:14px 45px;
+    font-size:16px;
+    font-weight:600;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    color:#fff;
+   
+    text-decoration: none;   /* removes underline */
+       /* keeps button shape */
+
+
+
+    background:linear-gradient(
+        270deg,
+        #7c3aed,
+        #2563eb,
+        #06b6d4,
+        #ec4899
+    );
+    background-size:600% 600%;
+    animation:gradientMove 4s ease infinite;
+
+    box-shadow:0 10px 25px rgba(124,58,237,0.3);
+    transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.animated-btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 15px 35px rgba(124,58,237,0.45);
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .container{
+        flex-direction:column;
+        text-align:center;
+        padding:30px;
+    }
+    .left,.right{
+        width:100%;
+    }
+    .left{
+        margin-bottom:30px;
+    }
+    .right h1{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- INLINE SVG ILLUSTRATION (NO IMAGE FILE NEEDED) -->
+    <div class="left">
+        <svg width="320" height="320" viewBox="0 0 320 320">
+            <circle cx="160" cy="160" r="150" fill="#f3f4f6"/>
+            <rect x="70" y="90" width="180" height="120" rx="16" fill="#ffffff" stroke="#d1d5db"/>
+            <rect x="90" y="110" width="140" height="14" rx="7" fill="#7c3aed"/>
+            <rect x="90" y="140" width="110" height="14" rx="7" fill="#2563eb"/>
+            <rect x="90" y="170" width="90" height="14" rx="7" fill="#06b6d4"/>
+            <circle cx="240" cy="210" r="16" fill="#ec4899"/>
+        </svg>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="right">
+        <h1>Start your learning journey</h1>
+        <p>
+            Learn new skills, grow your career, and explore knowledge
+            with a smooth and modern learning platform.
+        </p>
+
+        <button class="animated-btn" onclick="startLearning()">
+            <a href="SA Academy.html" class="animated-btn">Get Started</a>
+
+        </button>
+    </div>
+
+</div>
+
+<script>
+function startLearning(){
+    // Redirect to the SA Academy.html page
+    window.location.href = "SA Academy.html";
+}
+</script>
+
+
+</body>
+</html>

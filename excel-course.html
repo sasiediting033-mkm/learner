@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Microsoft Excel Course | SA Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/png" href="logo.png">
+
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #111827;
+}
+
+header{
+    background:#ffffff;
+    border-bottom:1px solid #e5e7eb;
+    padding:14px 36px;
+}
+
+.navbar{
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:800;
+    color:#0056d2;
+}
+
+.nav-links{
+    display:flex;
+    gap:22px;
+    font-size:15px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#374151;
+}
+
+.nav-links a:hover{
+    color:#0056d2;
+}
+
+/* SEARCH */
+.search-container{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.search-box{
+    display:flex;
+    width:100%;
+    max-width:520px;
+    border:1px solid #cbd5e1;
+    border-radius:999px;
+    overflow:hidden;
+}
+
+.search-box input{
+    flex:1;
+    padding:12px 16px;
+    border:none;
+    outline:none;
+    font-size:15px;
+}
+
+.search-btn{
+    background:#ffffff;
+    border:none;
+    padding:0 20px;
+    font-size:18px;
+    cursor:pointer;
+}
+.back-nav {
+  padding: 20px 8%;
+  background: #ffffff;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0056d2, #003ea8);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 86, 210, 0.25);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.back-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  transition: left 0.4s ease;
+  z-index: 0;
+}
+
+.back-btn:hover {
+  transform: translateX(-4px);
+  box-shadow: 0 6px 20px rgba(0, 86, 210, 0.4);
+}
+
+.back-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.back-btn:active {
+  transform: translateX(-2px) scale(0.98);
+}
+
+
+
+/* AUTH */
+.auth{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.auth a{
+    text-decoration:none;
+    font-size:15px;
+    color:#0056d2;
+    font-weight:500;
+}
+
+.join-btn{
+    padding:8px 20px;
+    border-radius:999px;
+    border:1.5px solid #0056d2;
+    background:#ffffff;
+    color:#0056d2;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.join-btn:hover{
+    background:#0056d2;
+    color:#ffffff;
+}
+
+
+
+/* ================= BREADCRUMB ================= */
+.breadcrumb {
+  padding: 14px 8%;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.breadcrumb span {
+  color: #0056d2;
+}
+
+/* ================= HERO SECTION ================= */
+.course-hero {
+  background: #f3f8ff;
+  padding: 60px 8%;
+}
+
+.hero-wrapper {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* LEFT CONTENT */
+.hero-content {
+  max-width: 55%;
+}
+
+.hero-content h1 {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.instructor {
+  font-size: 15px;
+  color: #374151;
+  margin-bottom: 28px;
+}
+
+.instructor span {
+  color: #0056d2;
+  font-weight: 600;
+}
+
+/* BUTTON */
+.enroll-btn {
+  display: inline-block;
+  padding: 16px 34px;
+  background: #0056d2;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.enroll-btn:hover {
+  background: #003ea8;
+}
+
+.plus-text {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #374151;
+}
+
+/* RIGHT IMAGE PLACEHOLDER */
+.hero-image {
+  width: 280px;
+  height: 280px;
+  background: #e3edfb;
+  border-radius: 50%;
+}
+
+/* ================= INFO BAR ================= */
+.course-info {
+  margin-top: -60px;
+  padding: 0 8%;
+}
+
+.info-box {
+  max-width: 1200px;
+  margin: auto;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 30px;
+  text-align: center;
+}
+
+.info-box h4 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.info-box p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .hero-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-image {
+    margin-top: 30px;
+  }
+
+  .info-box {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+/* COURSE DETAILS */
+.course-details {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 36px;
+}
+
+/* Tabs */
+.details-tabs {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 14px;
+}
+
+.details-tabs .tab {
+  background: none;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #374151;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.details-tabs .tab.active {
+  background: #e8f0fe;
+  color: #0056d2;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin-bottom: 40px;
+}
+
+/* Blocks */
+.details-block {
+  margin-bottom: 48px;
+}
+
+.details-block h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Learn Grid */
+.learn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.learn-grid ul {
+  list-style: none;
+}
+
+.learn-grid li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 16px;
+  color: #111827;
+  font-size: 15px;
+}
+
+.learn-grid li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #0056d2;
+  font-weight: bold;
+}
+
+/* Skills */
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skills-tags span {
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.skills-tags .view-more {
+  font-size: 14px;
+  color: #0056d2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Details Grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.detail-item h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.detail-item p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .learn-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* FOOTER */
+.footer{
+    background:#f8fafc;
+    padding:60px 36px 40px;
+    border-top:1px solid #e5e7eb;
+}
+
+/* TOP GRID */
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:48px;
+    margin-bottom:50px;
+}
+
+/* COLUMN */
+.footer-column h4{
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:16px;
+    color:#111827;
+}
+
+.footer-column ul{
+    list-style:none;
+}
+
+.footer-column ul li{
+    font-size:14px;
+    margin-bottom:10px;
+    color:#374151;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.footer-column ul li:hover{
+    color:#0056d2;
+    text-decoration:underline;
+}
+
+/* BOTTOM GRID */
+.footer-bottom{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:48px;
+}
+
+/* BRAND */
+.footer-brand h3{
+    font-size:17px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.footer-brand ul{
+    list-style:none;
+}
+
+.footer-brand ul li{
+    font-size:14px;
+    margin-bottom:10px;
+    color:#374151;
+}
+
+/* APP BUTTONS */
+.app-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.app-buttons img{
+    width:160px;
+    cursor:pointer;
+    transition:transform 0.3s ease;
+}
+
+.app-buttons img:hover{
+    transform:translateY(-4px);
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+    .footer-grid,
+    .footer-bottom{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .footer-grid,
+    .footer-bottom{
+        grid-template-columns:1fr;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="navbar">
+
+        <div class="logo">SA Academy</div>
+
+        <div class="nav-links">
+            <a href="#">Explore ▾</a>
+            <a href="#">Degrees</a>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" placeholder="What do you want to learn?">
+                <button class="search-btn">🔍</button>
+            </div>
+        </div>
+
+        <div class="auth">
+            <a href="#">Log In</a>
+            <button class="join-btn">Join for Free</button>
+        </div>
+
+    </div>
+</header>
+<div class="back-nav">
+  <a href="SA Academy.html" class="back-btn">Back to Home</a>
+</div>
+
+
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  Home › Browse › <span>Microsoft Excel</span>
+</div>
+
+<!-- HERO -->
+<section class="course-hero">
+  <div class="hero-wrapper">
+
+    <div class="hero-content">
+      <h1>Microsoft Excel: From Basics to AI-Powered Workflows</h1>
+      <p class="instructor">Instructor: <span>Anton Voroniuk</span></p>
+      <a href="excel-overview.html" class="enroll-btn">Enroll for Free</a>
+
+      <p class="plus-text">Included with <strong>SA Academy Plus</strong> · Learn more</p>
+    </div>
+
+    <div class="hero-image"></div>
+
+  </div>
+</section>
+
+<!-- INFO BAR -->
+<section class="course-info">
+  <div class="info-box">
+    <div>
+      <h4>10 modules</h4>
+      <p>Learn the fundamentals</p>
+    </div>
+    <div>
+      <h4>Beginner level</h4>
+      <p>No prior experience</p>
+    </div>
+    <div>
+      <h4>4 hours</h4>
+      <p>Approx. completion</p>
+    </div>
+    <div>
+      <h4>Flexible</h4>
+      <p>Self-paced learning</p>
+    </div>
+  </div>
+</section>
+<!-- COURSE DETAILS SECTION -->
+<section class="course-details">
+
+  <!-- Tabs -->
+  <div class="details-tabs">
+    <button class="tab active">About</button>
+    <button class="tab">Modules</button>
+    <button class="tab">Recommendations</button>
+    <button class="tab">Testimonials</button>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- What you'll learn -->
+  <div class="details-block">
+    <h2>What you'll learn</h2>
+
+    <div class="learn-grid">
+      <ul>
+        <li>Create smart, structured Excel workflows for budgeting, planning, and data tracking</li>
+        <li>Apply key Excel functions, tables, and formulas to manage and analyze data efficiently</li>
+      </ul>
+
+      <ul>
+        <li>Use AI tools like ChatGPT, Microsoft Copilot, and automate tasks and generate content</li>
+        <li>Collaborate in real time using Excel Online and AI-enhanced features</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="details-block">
+    <h2>Skills you'll gain</h2>
+
+    <div class="skills-tags">
+      <span>Project Accounting</span>
+      <span>Microsoft Access</span>
+      <span>Microsoft Office</span>
+      <span>Excel Formulas</span>
+      <span>Microsoft Project</span>
+      <span>Software Development Tools</span>
+      <span>Business Workflow Analysis</span>
+      <span>Microsoft Windows</span>
+      <span>Interactive Learning</span>
+      <a href="#" class="view-more">View all skills</a>
+    </div>
+  </div>
+
+  <!-- Details to know -->
+  <div class="details-block">
+    <h2>Details to know</h2>
+
+    <div class="details-grid">
+      <div class="detail-item">
+        <h4>Shareable certificate</h4>
+        <p>Add to your LinkedIn profile</p>
+      </div>
+
+      <div class="detail-item">
+        <h4>Recently updated</h4>
+        <p>December 2025</p>
+      </div>
+
+      <div class="detail-item">
+        <h4>Assessments</h4>
+        <p>5 assignments</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+<footer class="footer">
+
+  <!-- TOP FOOTER -->
+  <div class="footer-grid">
+
+    <div class="footer-column">
+      <h4>Skills</h4>
+      <ul>
+        <li>Artificial Intelligence (AI)</li>
+        <li>Cybersecurity</li>
+        <li>Data Analytics</li>
+        <li>Digital Marketing</li>
+        <li>Microsoft Excel</li>
+        <li>Python</li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Certificates & Programs</h4>
+      <ul>
+        <li>Google Data Analytics</li>
+        <li>Google IT Support</li>
+        <li>Google Project Management</li>
+        <li>IBM Data Science</li>
+        <li>UI / UX Design</li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Industries & Careers</h4>
+      <ul>
+        <li>Business</li>
+        <li>Computer Science</li>
+        <li>Data Science</li>
+        <li>Engineering</li>
+        <li>Information Technology</li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Career Resources</h4>
+      <ul>
+        <li>Career Aptitude Test</li>
+        <li>Interview Preparation</li>
+        <li>High-Income Skills</li>
+        <li>What is AI?</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM FOOTER -->
+  <div class="footer-bottom">
+
+    <div class="footer-brand">
+      <h3>SA Academy</h3>
+      <ul>
+        <li>About</li>
+        <li>Careers</li>
+        <li>Leadership</li>
+      </ul>
+    </div>
+
+    <div class="footer-brand">
+      <h3>Community</h3>
+      <ul>
+        <li>Learners</li>
+        <li>Partners</li>
+        <li>Blog</li>
+      </ul>
+    </div>
+
+    <div class="footer-brand">
+      <h3>More</h3>
+      <ul>
+        <li>Press</li>
+        <li>Investors</li>
+        <li>Privacy</li>
+      </ul>
+    </div>
+
+    <div class="app-buttons">
+      <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+    </div>
+
+  </div>
+
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MS Excel Course Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/png" href="logo.png">
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ================= HEADER ================= */
+header{
+    background:#ffffff;
+    border-bottom:1px solid #e5e7eb;
+    padding:14px 36px;
+}
+
+.navbar{
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:800;
+    color:#0056d2;
+}
+
+.nav-links{
+    display:flex;
+    gap:22px;
+    font-size:15px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#374151;
+}
+
+.nav-links a:hover{
+    color:#0056d2;
+}
+
+/* SEARCH */
+.search-container{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.search-box{
+    display:flex;
+    width:100%;
+    max-width:520px;
+    border:1px solid #cbd5e1;
+    border-radius:999px;
+    overflow:hidden;
+}
+
+.search-box input{
+    flex:1;
+    padding:12px 16px;
+    border:none;
+    outline:none;
+    font-size:15px;
+}
+
+.search-btn{
+    background:#ffffff;
+    border:none;
+    padding:0 20px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* AUTH */
+.auth{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.auth a{
+    text-decoration:none;
+    font-size:15px;
+    color:#0056d2;
+    font-weight:500;
+}
+
+.join-btn{
+    padding:8px 20px;
+    border-radius:999px;
+    border:1.5px solid #0056d2;
+    background:#ffffff;
+    color:#0056d2;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.join-btn:hover{
+    background:#0056d2;
+    color:#ffffff;
+}
+
+
+/* ================= HERO SECTION ================= */
+.course-hero {
+  background: #f3f8ff;
+  padding: 60px 8%;
+}
+
+.hero-wrapper {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* LEFT CONTENT */
+.hero-content {
+  max-width: 55%;
+}
+
+.hero-content h1 {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.instructor {
+  font-size: 15px;
+  color: #374151;
+  margin-bottom: 28px;
+}
+
+.instructor span {
+  color: #0056d2;
+  font-weight: 600;
+}
+
+/* BUTTON */
+.enroll-btn {
+  display: inline-block;
+  padding: 16px 34px;
+  background: #0056d2;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.enroll-btn:hover {
+  background: #003ea8;
+}
+
+.plus-text {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #374151;
+}
+
+/* RIGHT IMAGE PLACEHOLDER */
+.hero-image {
+  width: 280px;
+  height: 280px;
+  background: #e3edfb;
+  border-radius: 50%;
+}
+
+
+
+/* ================= OVERVIEW SECTION ================= */
+.course-overview {
+  padding: 60px 8% 40px 8%;
+  background: #ffffff;
+  text-align: left;
+}
+
+.overview-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #111827;
+  letter-spacing: -0.5px;
+}
+
+.course-description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #4b5563;
+  
+  margin: 0;
+
+}
+
+
+/* ================= ABOUT SECTION ================= */
+.about-course {
+  padding: 40px 8% 60px 8%;
+  background: #f9fbff;
+  text-align: left;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.about-intro {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #4b5563;
+ 
+  margin: 0 0 40px 0;
+}
+
+/* CARDS */
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 26px;
+  text-align: left;
+}
+
+.about-card {
+  background: #ffffff;
+  padding: 30px 26px;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+  transition: all 0.35s ease;
+  text-align: left;
+}
+
+.about-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+/* ICON */
+.about-icon {
+  font-size: 34px;
+  margin-bottom: 16px;
+}
+
+/* TEXT */
+.about-card h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+.about-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #6b7280;
+  text-align: left;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .about-title {
+    font-size: 28px;
+  }
+}
+
+
+/* ================= MODULES SECTION ================= */
+.course-modules {
+  padding: 60px 8%;
+  background: #ffffff;
+}
+
+.modules-container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.modules-container .modules-title {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #111827;
+  letter-spacing: -0.5px;
+}
+
+/* LIST */
+.module-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ROW */
+.module-row {
+  display: flex;
+  gap: 22px;
+  padding: 22px 26px;
+  border-radius: 14px;
+  background: #f8faff;
+  align-items: flex-start;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.05);
+  transition: all 0.35s ease;
+}
+
+.module-row:hover {
+  transform: translateX(6px);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+}
+
+/* NUMBER */
+.module-num {
+  min-width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CONTENT */
+.module-content h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+.module-content p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #6b7280;
+  text-align: left;
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .module-row {
+    flex-direction: column;
+  }
+
+  .module-num {
+    margin-bottom: 10px;
+  }
+}
+
+
+
+/* START LEARNING BUTTON */
+.start-learning-wrapper {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.start-learning-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 44px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+/* Hover motion */
+.start-learning-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.45);
+}
+
+/* Shine animation */
+.start-learning-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.35),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.start-learning-btn:hover::before {
+  left: 100%;
+}
+
+/* Active click */
+.start-learning-btn:active {
+  transform: scale(0.97);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .start-learning-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 16px;
+  }
+}
+
+
+.site-footer {
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+  padding: 24px 0;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.site-footer p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.site-footer span {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.footer-links a {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 14px;
+  margin: 0 4px;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+
+/* ================= BACK BUTTON ================= */
+.back-nav {
+  padding: 20px 8%;
+  background: #ffffff;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0056d2, #003ea8);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 86, 210, 0.25);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.back-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  transition: left 0.4s ease;
+  z-index: 0;
+}
+
+.back-btn:hover::before {
+  left: 0;
+}
+
+.back-btn:hover {
+  transform: translateX(-4px);
+  box-shadow: 0 6px 20px rgba(0, 86, 210, 0.4);
+}
+
+.back-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.back-btn:active {
+  transform: translateX(-2px) scale(0.98);
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+
+        <div class="logo">SA Academy</div>
+
+        <div class="nav-links">
+            <a href="#">Explore ▾</a>
+            <a href="#">Degrees</a>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" placeholder="What do you want to learn?">
+                <button class="search-btn">🔍</button>
+            </div>
+        </div>
+
+        <div class="auth">
+            <a href="#">Log In</a>
+            <button class="join-btn">Join for Free</button>
+        </div>
+
+    </div>
+</header>
+
+<div class="back-nav">
+  <a href="excel-course.html" class="back-btn">
+    <span> Back</span>
+  </a>
+</div>
+
+<section class="course-hero">
+  <div class="hero-wrapper">
+
+    <div class="hero-content">
+      <h1>Microsoft Excel: From Basics to AI-Powered Workflows</h1>
+      <p class="instructor">Instructor: <span>Anton Voroniuk</span></p>
+
+      <p class="plus-text">
+        Included with <strong>SA Academy Plus</strong> · Learn more
+      </p>
+    </div>
+
+    <div class="hero-image"></div>
+
+  </div>
+</section>
+
+
+<section class="course-overview">
+  <div class="overview-container">
+
+    <!-- DESCRIPTION -->
+    <h2 class="section-title">Course Overview</h2>
+    <p class="course-description">
+      Microsoft Excel is one of the most powerful and widely used tools for data analysis, reporting, and decision-making. This course is designed to help learners build a strong foundation in Excel, starting from the basics and progressing to practical, real-world applications.
+
+In this course, you will learn how to navigate the Excel interface, enter and format data efficiently, use formulas and functions to perform calculations, and organize information using tables and charts. You will also gain hands-on experience with essential features such as sorting, filtering, conditional formatting, and basic data analysis techniques.
+
+This course is ideal for students, beginners, and professionals who want to improve productivity, manage data effectively, and develop skills that are highly valued in academics and the workplace. No prior experience is required.
+
+By the end of this course, you will be confident in using Microsoft Excel for everyday tasks, academic projects, and professional work.
+    </p>
+
+  </div>
+</section>
+
+
+<section class="about-course">
+  <div class="about-container">
+
+    <h2 class="about-title">About the Course</h2>
+    <p class="about-intro">
+     This MS Excel course is carefully designed to help learners understand and use Excel effectively for academic, professional, and everyday tasks. The course begins with the fundamentals, ensuring that even beginners can follow along with ease, and gradually moves toward practical applications used in real-world scenarios.
+
+Throughout the course, learners will explore essential Excel features such as data entry, formatting, formulas, and functions. Special focus is given to improving efficiency through shortcuts, organizing large datasets, and presenting information clearly using charts and tables. Each topic is explained in a simple and structured manner to promote better understanding and confidence.
+
+The course emphasizes hands-on learning, enabling students to practice concepts and apply them immediately. Whether you are a student preparing for projects, a beginner looking to build a valuable skill, or a professional aiming to improve productivity, this course provides a strong foundation in Microsoft Excel.
+
+By completing this course, learners will be well-equipped to handle data confidently and use Excel as a reliable tool for analysis, reporting, and decision-making
+    </p>
+
+    <div class="about-cards">
+
+      <div class="about-card">
+        <div class="about-icon">📊</div>
+        <h4>Industry-Relevant Skills</h4>
+        <p>
+          Learn Excel tools and workflows commonly used in business, finance, and data roles.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon">🧠</div>
+        <h4>Beginner to Advanced</h4>
+        <p>
+          Start from the basics and progress to advanced formulas, automation, and analysis.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon">🛠️</div>
+        <h4>Hands-on Practice</h4>
+        <p>
+          Apply concepts through exercises, datasets, and real-world Excel projects.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon">📁</div>
+        <h4>Real-World Projects</h4>
+        <p>
+          Build dashboards and reports that reflect practical business scenarios.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="course-modules">
+  <div class="modules-container">
+    <h2 class="modules-title">Course Modules</h2>
+
+    <div class="module-list">
+
+      <div class="module-row">
+        <div class="module-num">01</div>
+        <div class="module-content">
+          <h4>Excel Interface & Basics</h4>
+          <p>Understand worksheets, cells, ribbons, and basic operations.</p>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">02</div>
+        <div class="module-content">
+          <h4>Data Entry & Formatting</h4>
+          <p>Format spreadsheets professionally using styles and tables.</p>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">03</div>
+        <div class="module-content">
+          <h4>Formulas & Functions</h4>
+          <p>Work with essential functions like SUM, IF, COUNT, and AVERAGE.</p>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">04</div>
+        <div class="module-content">
+          <h4>Advanced Excel Functions</h4>
+          <p>Learn VLOOKUP, XLOOKUP, INDEX, MATCH, and TEXT functions.</p>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">05</div>
+        <div class="module-content">
+          <h4>Data Cleaning & Management</h4>
+          <p>Remove duplicates, fix errors, and clean raw datasets.</p>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">06</div>
+        <div class="module-content">
+          <h4>Charts & Visualization</h4>
+          <p>Create professional charts and dashboards.</p>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">07</div>
+        <div class="module-content">
+          <h4>Pivot Tables</h4>
+          <p>Analyze large datasets efficiently using PivotTables.</p>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">08</div>
+        <div class="module-content">
+          <h4>Data Validation</h4>
+          <p>Control and restrict data input with rules and dropdowns.</p>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">09</div>
+        <div class="module-content">
+          <h4>Automation with Macros</h4>
+          <p>Automate repetitive tasks using Excel macros.</p>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">10</div>
+        <div class="module-content">
+          <h4>Real-World Excel Projects</h4>
+          <p>Apply Excel skills to practical business scenarios.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="start-learning-wrapper">
+      <a href="course-content.html" class="start-learning-btn" onclick="event.preventDefault(); window.location.href='loading.html';">
+        ▶ Start Learning
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <p>
+      © 2026 <span>SA Academy</span>. All rights reserved.
+    </p>
+    <p class="footer-links">
+      <a href="#">Privacy Policy</a> ·
+      <a href="#">Terms of Service</a> ·
+      <a href="#">Help</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
